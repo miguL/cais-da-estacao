@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cais da Estação — Armazéns · Estrada da Estação, Loulé</title>
-<meta name="description" content="Quatro armazéns e portaria na Estrada da Estação, Loulé. Modelo 3D, renders, peças desenhadas e ficha do projeto.">
+<meta name="description" content="Quatro armazéns e portaria na Estrada da Estação, Loulé. Modelo 3D, imagens, peças desenhadas e ficha do projeto.">
 <meta property="og:title" content="Cais da Estação — Armazéns · Estrada da Estação, Loulé">
-<meta property="og:image" content="imagens/thumbs/armazens_loule_panorama_rua_com_alfarrobeira_1400.jpg">
+<meta property="og:image" content="imagens/armazens_loule_panorama_rua_foto.jpg">
 <meta name="theme-color" content="#4E4C46">
-<link rel="preload" as="image" href="imagens/thumbs/armazens_loule_panorama_rua_com_alfarrobeira_1400.jpg" imagesrcset="imagens/thumbs/armazens_loule_panorama_rua_com_alfarrobeira_1400.jpg 1400w, imagens/armazens_loule_panorama_rua_com_alfarrobeira.jpg 2560w" imagesizes="100vw">
+<link rel="preload" as="image" href="imagens/thumbs/armazens_loule_panorama_rua_com_alfarrobeira_1400.jpg">
+<link rel="preload" as="image" href="imagens/armazens_loule_panorama_rua_foto.jpg">
 <link rel="stylesheet" href="css/style.css">
 <script type="importmap">
 { "imports": {
@@ -26,7 +27,7 @@
   </a>
   <nav class="nav" aria-label="Secções">
     <a href="#modelo"><i>02</i> Modelo 3D</a>
-    <a href="#renders"><i>03</i> Renders</a>
+    <a href="#renders"><i>03</i> Imagens</a>
     <a href="#pecas"><i>04</i> Peças desenhadas</a>
     <a href="#ficha"><i>05</i> Ficha</a>
     <a href="#contacto"><i>06</i> Contacto</a>
@@ -35,16 +36,15 @@
 
 <!-- 01 · TOPO -->
 <section id="topo" class="hero">
-  <figure class="hero-img">
-    <img id="heroImg"
-         src="imagens/thumbs/armazens_loule_panorama_rua_com_alfarrobeira_1400.jpg"
-         srcset="imagens/thumbs/armazens_loule_panorama_rua_com_alfarrobeira_1400.jpg 1400w, imagens/armazens_loule_panorama_rua_com_alfarrobeira.jpg 2560w"
-         sizes="100vw" width="2560" height="1100"
-         alt="Vista da rua sobre os quatro armazéns, estacionamento e alfarrobeira em primeiro plano">
-    <div class="hero-toggle" role="group" aria-label="Variante do panorama">
-      <button type="button" class="on" data-pano="com">com alfarrobeira</button>
-      <button type="button" data-pano="sem">sem alfarrobeira</button>
-    </div>
+  <figure class="hero-img cmp" id="heroCmp" data-auto style="--p:100%">
+    <img class="cmp-base" src="imagens/armazens_loule_panorama_rua_foto.jpg" width="1489" height="640"
+         alt="Imagem realista: vista da rua sobre os quatro armazéns, estacionamento e alfarrobeira em primeiro plano">
+    <div class="cmp-top"><img src="imagens/thumbs/armazens_loule_panorama_rua_com_alfarrobeira_1400.jpg" width="1400" height="602"
+         alt="Modelo 3D: a mesma vista da rua"></div>
+    <span class="cmp-tag cmp-tag-l mono">Modelo 3D</span>
+    <span class="cmp-tag cmp-tag-r mono">Imagem realista</span>
+    <span class="cmp-line" aria-hidden="true"><i>↔</i></span>
+    <input class="cmp-range" type="range" min="0" max="100" value="100" step="0.1" aria-label="Comparar modelo 3D e imagem realista">
   </figure>
 
   <div class="hero-sheet">
@@ -116,37 +116,53 @@
 <section id="renders" class="sheet">
   <header class="sheet-head">
     <span class="num">03</span>
-    <h2>Renders</h2>
-    <p>Visualizações do conjunto. Toque numa imagem para ampliar.</p>
+    <h2>Imagens</h2>
+    <p>Do modelo 3D à imagem realista. Arraste a linha para comparar; toque numa imagem da galeria para ampliar.</p>
   </header>
 
-  <div class="gallery" id="gallery">
-    <figure class="g-item wide" data-full="imagens/armazens_loule_v2_aerea.jpg">
-      <img src="imagens/thumbs/armazens_loule_v2_aerea.jpg" alt="Vista aérea do conjunto" loading="lazy" width="960" height="540">
-      <figcaption><b>R.01</b> Vista aérea</figcaption>
-    </figure>
-    <figure class="g-item" data-full="imagens/armazens_loule_v2_rua.jpg">
-      <img src="imagens/thumbs/armazens_loule_v2_rua.jpg" alt="Vista a partir da rua" loading="lazy" width="960" height="540">
-      <figcaption><b>R.02</b> Vista da rua</figcaption>
-    </figure>
-    <figure class="g-item" data-full="imagens/armazens_loule_v2_entrada.jpg">
-      <img src="imagens/thumbs/armazens_loule_v2_entrada.jpg" alt="Entrada do conjunto" loading="lazy" width="960" height="540">
-      <figcaption><b>R.03</b> Entrada</figcaption>
-    </figure>
-    <figure class="g-item" data-full="imagens/armazens_loule_v2_detalhe.jpg">
-      <img src="imagens/thumbs/armazens_loule_v2_detalhe.jpg" alt="Detalhe da fachada" loading="lazy" width="960" height="540">
-      <figcaption><b>R.04</b> Detalhe da fachada</figcaption>
-    </figure>
-    <figure class="g-item" data-full="imagens/armazens_loule_v2_poente.jpg">
-      <img src="imagens/thumbs/armazens_loule_v2_poente.jpg" alt="Vista ao poente" loading="lazy" width="960" height="540">
-      <figcaption><b>R.05</b> Ao poente</figcaption>
-    </figure>
-    <figure class="g-item wide pano" data-full="imagens/armazens_loule_panorama_rua_sem_alfarrobeira.jpg">
-      <img src="imagens/thumbs/armazens_loule_panorama_rua_sem_alfarrobeira.jpg" alt="Panorama da rua sem a alfarrobeira" loading="lazy" width="960" height="413">
-      <figcaption><b>R.06</b> Panorama da rua, sem alfarrobeira</figcaption>
+  <div class="cmp-block">
+    <div class="cmp-tabs" role="group" aria-label="Vista a comparar">
+      <button type="button" class="on" data-cmp="aerea">Aérea</button>
+      <button type="button" data-cmp="entrada">Entrada</button>
+      <button type="button" data-cmp="detalhe">Fachada</button>
+    </div>
+    <figure class="cmp cmp-wide" id="viewCmp" data-auto style="--p:100%">
+      <img class="cmp-base" src="imagens/armazens_loule_aerea_foto.jpg" width="1344" height="756" loading="lazy" alt="Imagem realista: vista aérea do conjunto">
+      <div class="cmp-top"><img src="imagens/cmp/armazens_loule_aerea_modelo.jpg" width="1344" height="756" loading="lazy" alt="Modelo 3D: vista aérea do conjunto"></div>
+      <span class="cmp-tag cmp-tag-l mono">Modelo 3D</span>
+      <span class="cmp-tag cmp-tag-r mono">Imagem realista</span>
+      <span class="cmp-line" aria-hidden="true"><i>↔</i></span>
+      <input class="cmp-range" type="range" min="0" max="100" value="100" step="0.1" aria-label="Comparar modelo 3D e imagem realista">
     </figure>
   </div>
-  <p class="disclaimer">As imagens são uma visualização, não um documento do projeto: muro baixo junto à rua, entradas, moradia vizinha e viaturas são aproximações.</p>
+
+  <div class="gallery" id="gallery">
+    <figure class="g-item wide" data-full="imagens/armazens_loule_aerea_foto.jpg">
+      <img src="imagens/thumbs/armazens_loule_aerea_foto.jpg" alt="Vista aérea do conjunto" loading="lazy" width="960" height="540">
+      <figcaption><b>I.01</b> Vista aérea</figcaption>
+    </figure>
+    <figure class="g-item" data-full="imagens/armazens_loule_entrada_foto.jpg">
+      <img src="imagens/thumbs/armazens_loule_entrada_foto.jpg" alt="Entrada do conjunto" loading="lazy" width="960" height="540">
+      <figcaption><b>I.02</b> Entrada</figcaption>
+    </figure>
+    <figure class="g-item" data-full="imagens/armazens_loule_detalhe_foto.jpg">
+      <img src="imagens/thumbs/armazens_loule_detalhe_foto.jpg" alt="Detalhe da fachada" loading="lazy" width="960" height="540">
+      <figcaption><b>I.03</b> Detalhe da fachada</figcaption>
+    </figure>
+    <figure class="g-item" data-full="imagens/armazens_loule_v2_rua.jpg">
+      <img src="imagens/thumbs/armazens_loule_v2_rua.jpg" alt="Vista a partir da rua, modelo 3D" loading="lazy" width="960" height="540">
+      <figcaption><b>M.04</b> Vista da rua · modelo 3D</figcaption>
+    </figure>
+    <figure class="g-item" data-full="imagens/armazens_loule_v2_poente.jpg">
+      <img src="imagens/thumbs/armazens_loule_v2_poente.jpg" alt="Vista ao poente, modelo 3D" loading="lazy" width="960" height="540">
+      <figcaption><b>M.05</b> Ao poente · modelo 3D</figcaption>
+    </figure>
+    <figure class="g-item wide pano" data-full="imagens/armazens_loule_panorama_rua_foto.jpg">
+      <img src="imagens/thumbs/armazens_loule_panorama_rua_foto.jpg" alt="Panorama da rua" loading="lazy" width="960" height="413">
+      <figcaption><b>I.06</b> Panorama da rua</figcaption>
+    </figure>
+  </div>
+  <p class="disclaimer">Imagens ilustrativas, não um documento do projeto. As imagens realistas foram geradas por inteligência artificial a partir do modelo 3D: acabamentos, muro baixo junto à rua, entradas, envolvente e viaturas são aproximações.</p>
 </section>
 
 <!-- 04 · PEÇAS DESENHADAS -->

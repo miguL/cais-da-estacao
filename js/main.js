@@ -1,30 +1,56 @@
 // Página: topo, galeria, plantas com zoom e carregamento diferido do 3D.
 
-/* ---------- 01 · variante do panorama ---------- */
-const PANO = {
-  com: 'imagens/armazens_loule_panorama_rua_com_alfarrobeira',
-  sem: 'imagens/armazens_loule_panorama_rua_sem_alfarrobeira',
-};
-const heroImg = document.getElementById('heroImg');
-document.querySelectorAll('.hero-toggle button').forEach((b) => {
-  b.addEventListener('click', () => {
-    const k = b.dataset.pano;
-    const base = PANO[k];
-    const small = base.replace('imagens/', 'imagens/thumbs/') + '_1400.jpg';
-    const pre = new Image();
-    pre.srcset = `${small} 1400w, ${base}.jpg 2560w`;
-    pre.sizes = '100vw';
-    heroImg.style.opacity = .35;
-    const swap = () => {
-      heroImg.srcset = pre.srcset;
-      heroImg.src = small;
-      heroImg.alt = k === 'com'
-        ? 'Vista da rua sobre os quatro armazéns, estacionamento e alfarrobeira em primeiro plano'
-        : 'Vista da rua sobre os quatro armazéns e estacionamento, sem a alfarrobeira';
-      heroImg.style.opacity = 1;
+/* ---------- 01 e 03 · comparador modelo 3D / imagem realista ---------- */
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function initCmp(el) {
+  const range = el.querySelector('.cmp-range');
+  let raf = 0;
+  const set = (v) => { el.style.setProperty('--p', v + '%'); range.value = v; };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  function reveal(to = 0, ms = 2200, delay = 700) {
+    stop();
+    if (reduceMotion) { set(50); return; }
+    set(100);
+    const t0 = performance.now() + delay;
+    const step = (t) => {
+      const k = Math.min(1, Math.max(0, (t - t0) / ms));
+      const e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; // ease in-out
+      set(100 + (to - 100) * e);
+      raf = k < 1 ? requestAnimationFrame(step) : 0;
     };
-    pre.decode ? pre.decode().then(swap, swap) : (pre.onload = swap);
-    document.querySelectorAll('.hero-toggle button').forEach((x) => x.classList.toggle('on', x === b));
+    raf = requestAnimationFrame(step);
+  }
+  range.addEventListener('input', () => { stop(); el.style.setProperty('--p', range.value + '%'); });
+  ['pointerdown', 'keydown'].forEach((ev) => range.addEventListener(ev, stop));
+  if (el.hasAttribute('data-auto') && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((en) => {
+      if (en.some((e) => e.isIntersecting)) { io.disconnect(); reveal(); }
+    }, { threshold: .45 });
+    io.observe(el);
+  } else set(50);
+  return { reveal };
+}
+initCmp(document.getElementById('heroCmp'));
+
+const viewCmp = document.getElementById('viewCmp');
+const viewCmpApi = initCmp(viewCmp);
+const CMP_ALT = { aerea: 'vista aérea do conjunto', entrada: 'entrada do conjunto', detalhe: 'detalhe da fachada' };
+document.querySelectorAll('.cmp-tabs button').forEach((b) => {
+  b.addEventListener('click', () => {
+    const k = b.dataset.cmp;
+    const base = viewCmp.querySelector('.cmp-base');
+    const top = viewCmp.querySelector('.cmp-top img');
+    const foto = `imagens/armazens_loule_${k}_foto.jpg`;
+    const modelo = `imagens/cmp/armazens_loule_${k}_modelo.jpg`;
+    let left = 2;
+    const go = () => {
+      if (--left) return;
+      base.src = foto; top.src = modelo;
+      base.alt = 'Imagem realista: ' + CMP_ALT[k]; top.alt = 'Modelo 3D: ' + CMP_ALT[k];
+      viewCmpApi.reveal(0, 1800, 250);
+    };
+    [foto, modelo].forEach((src) => { const im = new Image(); im.onload = im.onerror = go; im.src = src; });
+    document.querySelectorAll('.cmp-tabs button').forEach((x) => x.classList.toggle('on', x === b));
   });
 });
 

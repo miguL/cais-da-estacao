@@ -218,3 +218,29 @@ main{display:block}
 @media (max-width:520px){.pz-dl{display:none}}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---------- comparador modelo 3D / imagem realista ---------- */
+.cmp{position:relative;margin:0;overflow:hidden;background:var(--paper-2);--p:50%;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.cmp img{width:100%;height:100%;object-fit:cover;display:block}
+.cmp-top{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp-top img{transition:none}
+.cmp-wide{aspect-ratio:16/9;border:1px solid var(--line)}
+.cmp-line{position:absolute;top:0;bottom:0;left:clamp(17px,var(--p),calc(100% - 17px));width:0;border-left:1px solid var(--paper);
+  box-shadow:0 0 0 .5px rgba(34,33,30,.55);pointer-events:none}
+.cmp-line i{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:34px;height:34px;display:grid;place-items:center;
+  background:var(--paper);border:1px solid var(--line);font:500 15px/1 var(--mono);font-style:normal;color:var(--ink)}
+.cmp-tag{position:absolute;top:12px;padding:5px 8px;background:var(--paper);border:1px solid var(--line);
+  font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none;white-space:nowrap}
+.cmp-tag-l{left:var(--pad)}
+.cmp-tag-r{right:var(--pad)}
+.cmp-wide .cmp-tag-l{left:12px}.cmp-wide .cmp-tag-r{right:12px}
+.cmp-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none;background:none}
+.cmp-range::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:100vh}
+.cmp-range::-moz-range-thumb{width:44px;height:100vh;border:0}
+.cmp:focus-within .cmp-line i{outline:2px solid var(--wood);outline-offset:2px}
+.cmp-block{margin-bottom:clamp(14px,2vw,24px)}
+.cmp-tabs{display:inline-flex;border:1px solid var(--line);border-bottom:0;background:var(--paper)}
+.cmp-tabs button{border:0;background:none;padding:8px 14px;font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.cmp-tabs button+button{border-left:1px solid var(--line)}
+.cmp-tabs button.on{background:var(--ral7022);color:var(--paper)}
+@media (max-width:520px){.cmp-tag{font-size:9px;padding:4px 6px;top:8px}.cmp-tabs button{padding:8px 10px}}
