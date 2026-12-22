@@ -20,7 +20,9 @@ h1,h2{margin:0;font-stretch:125%;font-weight:500;letter-spacing:-.012em;line-hei
 .topo nav{display:flex;gap:clamp(14px,2.2vw,32px);font-size:15px;white-space:nowrap}.topo nav a{text-decoration:none;padding:8px 0}.topo nav a:hover{text-decoration:underline}
 
 /* narrativa: o palco fica preso, os cartões passam por cima */
-.narrativa{position:relative;background:var(--mesa)}
+.narrativa{position:relative;background:var(--mesa);overflow:clip}
+/* a secção seguinte passa por cima do palco; sem isto o modelo tapava o texto e a fotografia */
+.lugar{position:relative;z-index:1;background:var(--papel)}
 .palco{position:sticky;top:var(--topo);height:calc(100lvh - var(--topo));margin-bottom:calc(-100lvh + var(--topo));z-index:0}
 .vista{position:absolute;inset:0;overflow:hidden;background:var(--mesa)}
 .vista canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .35s;outline:0;cursor:pointer}.vista canvas.on{opacity:1}
