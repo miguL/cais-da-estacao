@@ -1,0 +1,9 @@
+{
+  "name": "cais-da-estacao",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/visualizador.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=js/visualizador.js",
+    "ver": "python3 -m http.server 8000"
+  },
+  "devDependencies": { "esbuild": "^0.28.0", "three": "0.188.0" }
+}

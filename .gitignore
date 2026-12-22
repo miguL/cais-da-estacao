@@ -1,2 +1,4 @@
 _to_delete/
 .DS_Store
+docs/
+node_modules/

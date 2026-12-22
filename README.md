@@ -1,38 +1,35 @@
-# Armazéns — Estrada da Estação, Loulé · micro-site
+# Cais da Estação
 
-Site 100% estático (HTML + CSS + JS). Abre `index.html` através de um servidor (os módulos JS e o modelo 3D não carregam com `file://`).
+Site estático (HTML, CSS e JavaScript) dos quatro armazéns da Estrada da Estação, em Loulé. O modelo 3D ocupa o ecrã e muda com o scroll: planta em papel, maquete, modelo realista.
 
-## Ver localmente
+## Ver no computador
 
 ```bash
-cd armazens-estacao
 python3 -m http.server 8000
 # abrir http://localhost:8000
 ```
 
+Não abre com duplo clique no `index.html`: o modelo precisa de um servidor, mesmo local.
+
 ## Publicar
 
-**GitHub Pages:** pôr o conteúdo desta pasta na raiz do repositório → Settings → Pages → Branch `main`, pasta `/ (root)`. O ficheiro `.nojekyll` já está incluído.
+GitHub Pages: Settings, Pages, branch `main`, pasta `/ (root)`. Basta fazer push; não há nada para compilar.
 
-**Render:** New → Static Site → Publish directory `.` (sem build command).
+## Onde está cada coisa
 
-## Estrutura
+| Ficheiro | O que tem |
+|---|---|
+| `index.html` | Textos, quadro de áreas, contactos |
+| `css/style.css` | Cores e letra (as cores estão nas primeiras linhas) |
+| `js/site.js` | O que cada capítulo mostra (`vistas` e `estados`, no início), modo Explorar, zoom das folhas |
+| `js/visualizador.js` | Visualizador já compilado. Não editar aqui |
+| `src/visualizador.js` | Código do visualizador. Depois de o mudar: `npm install` e `npm run build` |
+| `modelo/` | Geometria, texturas, luz e folhas do modelo. Os ficheiros `_s` são os do telemóvel |
+| `desenhos/` | Peças desenhadas em alta resolução; `m/` são as da página |
+| `imagens/` | Fotografias, amostras de materiais, logótipos e imagem de partilha |
 
-```
-index.html          página
-css/style.css       estilos (paleta RAL 7022, madeira, betão, branco)
-js/main.js          panorama, galeria, plantas com zoom, carregamento diferido do 3D
-js/viewer.js        visualizador three.js (luz, céu, vistas)
-vendor/three/       three.js r187 local (sem CDN) + GLTFLoader, OrbitControls, RoomEnvironment
-modelo/armazens.glb modelo 3D
-imagens/, plantas/  originais; thumbs/ = versões leves geradas para a página
-```
+## Mudanças frequentes
 
-## Por preencher
-
-Nada por preencher. Logótipos: `imagens/make_logo_escuro.png` (fundo claro, barra de topo) e `imagens/make_logo.png` (original, rodapé escuro).
-
-## Afinar o 3D (`js/viewer.js`)
-
-- `SUN_AZIMUTH` / `SUN_ELEV` — direção do sol (graus a partir do norte; norte = −Z).
-- `VIEWS` — posições das vistas Aérea / Rua / Entrada / Planta (relativas ao centro dos armazéns).
+- **Texto de um capítulo:** em `index.html`, procurar o título (por exemplo «Implantação»).
+- **Ponto de vista de um capítulo:** em `js/site.js`, `vistas`: posição da câmara, ponto para onde olha, abertura. `alto` é a variante para telemóvel. Unidades em metros; norte é −z.
+- **Endereço do site:** se deixar de ser `migul.github.io/cais-da-estacao`, mudar `og:url` e `og:image` no topo do `index.html`.
