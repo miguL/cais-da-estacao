@@ -84,6 +84,45 @@ th,td{padding:11px 0;border-top:1px solid var(--fio);text-align:right;font-weigh
 .contactos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:32px clamp(24px,3vw,48px);align-items:start}.grande{font-size:clamp(22px,2.5vw,36px);line-height:1.45;font-stretch:112%}.grande a,address a{text-decoration-color:rgba(255,255,255,.4)}.grande a:hover,address a:hover{text-decoration-color:#fff}address{font-style:normal}address strong{font-weight:600}.contactos .escritorio{grid-column:2}.contactos img{grid-area:2/1;align-self:end;width:min(300px,80%)}
 .creditos{grid-column:1/-1;margin-top:clamp(28px,4vw,64px);padding-top:16px;border-top:1px solid rgba(255,255,255,.28);font-size:14px;color:rgba(255,255,255,.82)}
 
+/* autoria: logótipo e animação do diferentspots.com (tema escuro, Ardósia & Âmbar), sem alterações */
+@font-face{font-family:"DS Grotesk";src:url(../fontes/ds-grotesk-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"DS Grotesk";src:url(../fontes/ds-grotesk-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DS Inter";src:url(../fontes/ds-inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
+.fim{position:relative;background:var(--chapa);overflow:clip}.marca-fim{position:absolute;left:0;width:1px;height:1px;pointer-events:none}.rodape a{scroll-margin-bottom:240px}
+.autoria{--ds-ponto:#fbbf24;--web:#fff;--acc-dot:var(--ds-ponto);position:relative;isolation:isolate;overflow:hidden;background:#1f2a37;color:#b8c2ce;padding:28px var(--m) max(26px,env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(max-content,3fr) minmax(0,9fr);gap:16px clamp(24px,3vw,48px);align-items:center;font-size:15px;line-height:1.5}
+.autoria .texto{position:relative;z-index:1}.autoria p{margin:0;max-width:none}.autoria p:first-child{font-size:17px;color:#f3f4f6}.autoria p+p{margin-top:2px}.autoria p a{white-space:nowrap;color:#f3f4f6;text-decoration-color:var(--ds-ponto)}
+.dslogo{align-self:start;justify-self:start;font-family:"DS Grotesk","Space Grotesk",system-ui,sans-serif;font-size:36px;line-height:1;letter-spacing:-.03em;white-space:nowrap;color:#f3f4f6;text-decoration:none}.dslogo>span{display:block}
+.dslogo .ponto{display:none}
+.dslogo b{font-weight:700}.dslogo .l{font-weight:400}.dslogo .i,.dslogo .f{position:relative;display:inline-block}.dslogo .f{padding-right:.12em}
+.dslogo .dot{position:absolute;left:50%;top:-.05em;width:.26em;height:.26em;margin-left:-.13em;border-radius:50%;background:var(--ds-ponto)}
+.dslogo .ghost{position:absolute;left:.12em;top:0;color:var(--ds-ponto);opacity:.55}.dslogo .f>span:last-child{position:relative}
+.dslogo .tag{display:block;margin-top:.24em;font-family:"DS Inter",Inter,system-ui,sans-serif;font-size:max(10px,.22em);letter-spacing:.2em;text-transform:uppercase;color:#b8c2ce}
+.dslogo .web{position:absolute;left:50%;top:50%;width:460px;height:460px;margin:-230px 0 0 -230px;z-index:-1;pointer-events:none;contain:layout paint style;max-width:none}
+/* só anima quando está à vista, para não roubar fluidez ao modelo 3D */
+.dslogo .dot::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:0}
+.dslogo .web circle{transform-box:fill-box;transform-origin:center}
+.vivo .web circle{animation:ds-onda 6s ease-in-out infinite}.vivo .web .web-l{animation:ds-respira 6s ease-in-out infinite}.vivo .dot::after{animation:ds-anel 6s ease-out infinite}
+@keyframes ds-onda{0%,22%,100%{transform:scale(1)}9%{transform:scale(2.3)}}
+@keyframes ds-respira{0%,30%,100%{opacity:.7}12%{opacity:1}}
+@keyframes ds-anel{0%{box-shadow:0 0 0 0 var(--ds-ponto);opacity:.55}25%,100%{box-shadow:0 0 0 .5em var(--ds-ponto);opacity:0}}
+/* fechada: só uma barra fina com três pontos a piscar. Aberta: sobe, os pontos juntam-se no do «i» e as letras saem dele.
+   A altura final está sempre reservada no fim da página, por isso nada salta. Sem JS, em papel ou com movimento reduzido fica aberta. */
+@media screen and (prefers-reduced-motion:no-preference){
+  .pronta{--barra:calc(44px + env(safe-area-inset-bottom,0px));position:sticky;bottom:0;z-index:2;cursor:pointer;transform:translateY(calc(100% - var(--barra)));transition:transform .45s cubic-bezier(.4,0,.2,1)}
+  .pronta .dslogo{transform:translateY(calc(-6px - .08em));transition:transform .45s cubic-bezier(.4,0,.2,1)}
+  .pronta:not(.aberta) a{pointer-events:none}
+  .pronta .texto,.pronta .web{opacity:0;transition:opacity .15s}.pronta .n{opacity:0;transition:opacity .15s}.pronta .dot{background:none}
+  .pronta .ponto{display:block;position:absolute;left:50%;top:-.05em;width:.26em;height:.26em;margin-left:-.13em;transform:translateX(calc(var(--x)*.52em));transition:transform .4s .05s cubic-bezier(.2,.8,.2,1)}
+  .pronta .ponto::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ds-ponto);transition:transform .25s,opacity .25s}
+  .perto:not(.aberta) .ponto::before{animation:ds-pisca 1.8s calc(var(--x)*.24s - 1.2s) ease-in-out infinite}
+  .aberta{cursor:auto;transform:none;transition:transform .8s cubic-bezier(.2,.8,.2,1)}.aberta .dslogo{transform:none;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .aberta .ponto{transform:none;opacity:0;transition:transform .5s .3s cubic-bezier(.6,0,.85,.35),opacity 0s 1.5s}.aberta .ponto.meio::before{animation:ds-junta .6s .76s ease-out}
+  .aberta .dot{background:var(--ds-ponto);transition:background 0s .8s}
+  .aberta .n{opacity:1;transition:opacity .3s calc(.95s + var(--n)*.045s)}.aberta .texto{opacity:1;transition:opacity .6s 1.25s}.aberta .web{opacity:1;transition:opacity 1.2s .95s}
+}
+@keyframes ds-pisca{0%,60%,100%{transform:scale(.8);opacity:.35}25%{transform:scale(1.3);opacity:1}}
+@keyframes ds-junta{0%{transform:scale(1)}35%{transform:scale(2.1)}100%{transform:scale(1)}}
+
 /* visor de folhas e imagens */
 .visor{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--mesa)}.vbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 0 0 var(--m);background:var(--papel);border-bottom:1px solid var(--tinta)}.vbar p{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vbts{display:flex;align-self:stretch;flex:none}.vbts button{border:0;border-left:1px solid var(--fio);background:none;min-width:48px;padding:0 16px;font-size:15px}.vbts button:hover{background:#eeeeea}.vbts #vFechar{background:var(--chapa);color:#fff}.vbts #vFechar:hover{background:var(--tinta)}.vbts button:focus-visible{outline-offset:-4px}
@@ -99,7 +138,7 @@ th,td{padding:11px 0;border-top:1px solid var(--fio);text-align:right;font-weigh
   .larga{margin-left:calc(-1*var(--m));margin-right:calc(-1*var(--m))}.larga img{aspect-ratio:3/2;object-fit:cover;object-position:46% 50%}.larga figcaption{padding-left:var(--m)}
   .mesa-pecas{grid-template-columns:minmax(0,1fr)}.mesa-pecas .des{grid-area:auto}
 }
-@media(max-width:620px){.materiais ul{grid-template-columns:1fr 1fr}.imagens .corpo{grid-template-columns:minmax(0,1fr)}.comandos button{padding:0 12px;font-size:14px}.marca img{width:112px}.topo{gap:14px}.topo nav{gap:13px;font-size:14px}.contactos .escritorio,.contactos img{grid-area:auto}.lugar .corpo{gap:34px}.vbts [data-z]{min-width:44px;padding:0 12px}dd{font-size:17px}}
+@media(max-width:620px){.autoria{grid-template-columns:minmax(0,1fr);row-gap:12px;padding-bottom:max(20px,env(safe-area-inset-bottom))}.autoria p:first-child{font-size:15px}.dslogo{font-size:32px}.materiais ul{grid-template-columns:1fr 1fr}.imagens .corpo{grid-template-columns:minmax(0,1fr)}.comandos button{padding:0 12px;font-size:14px}.marca img{width:112px}.topo{gap:14px}.topo nav{gap:13px;font-size:14px}.contactos .escritorio,.contactos img{grid-area:auto}.lugar .corpo{gap:34px}.vbts [data-z]{min-width:44px;padding:0 12px}dd{font-size:17px}}
 @media(max-width:359px){.topo nav a:nth-child(3){display:none!important}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.vivo .web circle,.vivo .web .web-l,.vivo .dot::after{animation:none}}
 @media print{.narrativa .palco,.carimbo,.topo nav,.visor{display:none}.cap,.capa{min-height:0;padding:12px var(--m)}.cartao{position:static}}

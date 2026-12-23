@@ -23,3 +23,4 @@ THE SOFTWARE.
 
 fflate, MIT License, https://github.com/101arrowz/fflate/blob/master/LICENSE
 Archivo, SIL Open Font License 1.1, ver fontes/archivo-LICENSE.txt
+Space Grotesk e Inter (só as letras do logótipo da Diferent Spots), SIL Open Font License 1.1

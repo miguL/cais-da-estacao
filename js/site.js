@@ -71,6 +71,41 @@ bR.addEventListener('click', () => { v.controls.autoRotate = !v.controls.autoRot
 const acender = (u) => $$('[data-u]').forEach((x) => x.classList.toggle('on', x.dataset.u === u));
 $$('[data-u]').forEach((x) => { x.addEventListener('pointerenter', () => acender(x.dataset.u)); x.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') acender(null); }); x.addEventListener('click', () => acender(x.dataset.u)); });
 
+/* ---------- autoria: barra com três pontos que abre no contacto, com o rato ou ao toque ---------- */
+const autoria = $('#autoria'), fim = $('.fim');
+if (autoria && fim && 'IntersectionObserver' in window) {
+  // cada letra leva a distância ao «i», para o nome sair do ponto
+  let n = 2; const i = $('.dslogo .i');
+  [$('.dslogo b'), i, $('.dslogo .l')].forEach((el) => [...el.childNodes].filter((no) => no.nodeType === 3).forEach((no) => no.replaceWith(...[...no.data].map((c) => { if (c === ' ') return c; const s = document.createElement('span'); s.className = 'n'; s.textContent = c; s.style.setProperty('--n', c === 'ı' ? 0 : c === 'd' ? 1 : n++); return s; }))));
+  [['.dslogo .f', 1], ['.dslogo .tag', n + 1]].forEach(([q, v]) => { $(q).classList.add('n'); $(q).style.setProperty('--n', v); });
+  [-1, 1, 0].forEach((x) => { const p = document.createElement('span'); p.className = x ? 'ponto' : 'ponto meio'; p.style.setProperty('--x', x); i.append(p); });
+  autoria.classList.add('pronta');
+
+  const razoes = new Set(); let relogio = 0;
+  const acertar = (razao, sim) => {
+    razoes[sim ? 'add' : 'delete'](razao); const abre = razoes.size > 0; if (abre === autoria.classList.contains('aberta')) return;
+    autoria.classList.toggle('aberta', abre); clearTimeout(relogio);
+    if (abre) relogio = setTimeout(() => autoria.classList.add('vivo'), 850); else autoria.classList.remove('vivo');
+  };
+  // abre com 60 % do contacto à vista e só volta a fechar abaixo de um terço
+  const [fecha, abre] = [34, 60].map((v) => { const m = document.createElement('span'); m.className = 'marca-fim'; m.style.top = v + '%'; fim.append(m); return m; });
+  const olho = new IntersectionObserver((es) => es.forEach((e) => {
+    const passou = e.isIntersecting || e.boundingClientRect.top < 0;
+    if (e.target === fim) autoria.classList.toggle('perto', e.isIntersecting);
+    else if (e.target === abre) { if (passou) acertar('scroll', true); }
+    else if (!passou) { acertar('scroll', false); acertar('toque', false); }
+  }));
+  [fim, fecha, abre].forEach((e) => olho.observe(e));
+  autoria.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && acertar('rato', true));
+  autoria.addEventListener('pointerleave', () => acertar('rato', false));
+  autoria.addEventListener('click', () => autoria.classList.contains('aberta') || acertar('toque', true));
+  autoria.addEventListener('focusin', () => acertar('foco', true)); autoria.addEventListener('focusout', () => acertar('foco', false));
+
+  // a teia do logótipo só é pedida perto do fim da página
+  const pedir = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; pedir.disconnect(); fetch('imagens/diferent-spots-teia.svg').then((r) => r.ok ? r.text() : Promise.reject(r.status)).then((t) => { $('.dot', autoria).innerHTML = t; }).catch(() => {}); }, { rootMargin: '700px 0px' });
+  pedir.observe(fim);
+}
+
 /* ---------- 6. visor de folhas e imagens, com zoom ---------- */
 const visor = $('#visor'), palco = $('.vpalco'), im = $('.vpalco img'), titulo = $('#vTitulo'), st = { s: 1, x: 0, y: 0, min: 1, w: 1, h: 1 }; let antes = null, pedidoImg = 0;
 const aplicar = () => { im.style.transform = `translate(${st.x}px,${st.y}px) scale(${st.s})`; };
